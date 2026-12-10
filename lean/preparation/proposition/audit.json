@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one gives a seven-cell row. All indices used by the recurrence are positive.",
+      "clause": "array-count",
+      "conclusion": "The cardinality of the filtered finite set is the number of arrays specified by NAME.",
+      "definitions": "Fin height by Fin 7 gives the ordinary rectangle and Fin 6 has the labels zero through five.",
+      "dependencies": "Mathlib supplies the finite function universe and its cardinality, and classical decidability supplies the filter.",
+      "hypotheses": "The filter includes an assignment exactly when hardinA233128Legal holds on it.",
+      "nonvacuity": "The first OEIS example at height one satisfies the literal predicate. A zero-one checkerboard gives legal arrays at every positive height.",
+      "quantifiers": "For each positive height the count considers every full assignment of colours to cells.",
+      "scope_and_credit": "The source defines the normalized arrays directly under R. H. Hardin’s authorship. The archived Lean target uses the literal width-seven count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is a row-zero witness already at height one and at every other height referenced in the target.",
+      "clause": "top-left",
+      "conclusion": "The Lean predicate fixes the entry in the first row and first column to colour zero.",
+      "definitions": "The row witness has underlying value zero and the second coordinate is the zeroth column.",
+      "dependencies": "The condition uses the ordinary zero indices of the finite row and column types.",
+      "hypotheses": "The upper-left constraint is conjoined with the bond and precedence predicates for each assignment.",
+      "nonvacuity": "The upper-left requirement holds in the source examples, and the checkerboard can start with colour zero at every positive height.",
+      "quantifiers": "Every counted array is required to have a zero entry at the unique upper-left position.",
+      "scope_and_credit": "The normalization is present in the original OEIS NAME field and is part of the literal count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The horizontal index stops at column five and the proof of i+1 being in bounds excludes wraparound at the bottom. Height one has no vertical bonds.",
+      "clause": "rectangular-adjacency",
+      "conclusion": "The Lean conjunction excludes equal entries and complementary entries on exactly the specified adjacent pairs.",
+      "definitions": "For a pair x and y, y differs from 5−x exactly when their ordinary sum avoids five. The Lean .val projections take the underlying natural values.",
+      "dependencies": "Fin.castSucc and Fin.succ are the two adjacent columns. The vertical bound supplies the next row without extending the rectangle.",
+      "hypotheses": "Each actual horizontal or vertical edge obeys both inequalities. The assumptions specify an ordinary rectangle.",
+      "nonvacuity": "A zero-one checkerboard uses distinct entries with sum one on every horizontal and vertical bond.",
+      "quantifiers": "Every row contributes all six possible horizontal bonds and every pair of successive rows contributes all seven vertical bonds.",
+      "scope_and_credit": "Both exclusions come from Hardin’s NAME, which specifies adjacency to the same label or its complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict order allows an earlier row or a previous position in the same row. A colour that never occurs has no witness obligation.",
+      "clause": "row-major-precedence",
+      "conclusion": "Each two, three or four has an earlier one, and each three additionally has an earlier two.",
+      "definitions": "An earlier cell belongs to a smaller row or to a smaller column in the same row, which is strict row-major order.",
+      "dependencies": "hardinA233128Prior specifies strict lexicographic order and the actual call to hardinA233128Normal supplies false for both flags.",
+      "hypotheses": "The filter starts with both flags false, so the witnesses for earlier colours must lie in the same array.",
+      "nonvacuity": "Arrays using only zero and one meet both conditional rules. The source gives height-one examples without colour three.",
+      "quantifiers": "Each occurrence in the array is checked, and each required earlier colour has its own existential witness.",
+      "scope_and_credit": "The archived source echo explicitly allows an absent colour and records the two precedence rules from OEIS NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the left height is fifteen and the right heights are fourteen through one.",
+      "clause": "height-range",
+      "conclusion": "The universal binder asserts the equality at all eligible heights with no extra premise.",
+      "definitions": "The source sequence starts at height one and lag fourteen is the greatest lag in the empirical equality.",
+      "dependencies": "The range follows from the first coordinate of OFFSET and the fourteen lag arguments in FORMULA.",
+      "hypotheses": "Height at least fifteen is the full range on which all fourteen earlier source counts are available.",
+      "nonvacuity": "The offset domain contains zero and all successors and each count used in the equality is defined.",
+      "quantifiers": "Every source integer height at least fifteen has a unique natural offset n with height n plus fifteen, and conversely.",
+      "scope_and_credit": "The shifted quantifier expresses the full range of the width-seven empirical formula on its positive-index domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first equality lag fourteen reaches height one. Its last coefficient is negative throughout the range.",
+      "clause": "fourteen-term-recurrence",
+      "conclusion": "The target asserts the positive equality and each coefficient and lag agrees with the sole empirical formula.",
+      "definitions": "The count is a cardinality and enters the recurrence as an integer, giving the usual meaning to its negative coefficients.",
+      "dependencies": "The adapter rewrites the target count to upstream a and applies the fixed theorem result at the same offset.",
+      "hypotheses": "All lagged heights satisfy the positive height domain. The array restrictions enter through the count.",
+      "nonvacuity": "The equality compares actual finite counts for each in-range height and has no premise that could make it vacuous.",
+      "quantifiers": "The recurrence is one equality for each natural offset, with fourteen lag terms on the right.",
+      "scope_and_credit": "Hardin supplies the empirical formula. TrureTuring supplies the formal proof of this full signed identity at width seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f49a2b21c08b0806f19b9c12f54e7ea99e55f835ac1d1ea58c6038e78d524d7",
+  "repository": "lean4human/L4H-20261210-124637-FBE0-hardin-a233128-seven-column-square-strip-recurrence",
+  "reviewer_operation": "site-review-1Fi8Vta9dFtwftYdZtg6jaWNHgHXn5fbRAzsSJSppVI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the array domain, fixed corner, horizontal and vertical exclusions, and both occurrence-conditional precedence rules from OEIS NAME. OFFSET starts at one. The sole FORMULA line yields one fourteen-term signed equality, which the target asserts at all and only heights with fourteen present earlier terms. Both request translations preserve the conditions and complete equality. The parent-table pointer and the other widths are separate from the width-seven recurrence.",
+  "source_digest": "d2ec46392f2671205778a415269107a9548d2f387f24bcbe661bc3c6cdf88a3d",
+  "target_id": "proposition"
+}
