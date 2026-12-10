@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124637-FBE0-hardin-a233128-seven-column-square-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 7$ arrays with entries in $\\{0,1,2,3,4,5\\}$ whose top-left entry is $0$ and in which any two horizontally or vertically adjacent entries are distinct and have sum different from $5$. In row-major order, every occurrence of $2$, $3$ or $4$ must have a $1$ earlier in the array, and every occurrence of $3$ must also have a $2$ earlier in the array.\n\nIs Hardin’s empirical recurrence valid for every integer $n\\ge 15$?\n\n$$\n\\begin{aligned}\na(n)={}& 7168\\,a(n-1) \\\\\n &- 19070976\\,a(n-2) \\\\\n &+ 26086473728\\,a(n-3) \\\\\n &- 21081846972416\\,a(n-4) \\\\\n &+ 10809917287956480\\,a(n-5) \\\\\n &- 3649692508960587776\\,a(n-6) \\\\\n &+ 824336623994081902592\\,a(n-7) \\\\\n &- 124561639357723747287040\\,a(n-8) \\\\\n &+ 12414326720213201465638912\\,a(n-9) \\\\\n &- 792885332473813431379558400\\,a(n-10) \\\\\n &+ 31062140009178282014900486144\\,a(n-11) \\\\\n &- 704387882353381376417601683456\\,a(n-12) \\\\\n &+ 8398185226512019784915658735616\\,a(n-13) \\\\\n &- 40564819207303340847894502572032\\,a(n-14)\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A233128 recurrence for seven-column square strips",
+          "value": "The recurrence gives every higher count from the preceding fourteen counts, without enumerating all arrays at the new height."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $n\\times 7$ 数组的个数。数组的元素取自 $\\{0,1,2,3,4,5\\}$，左上角为 $0$，任意一对水平或竖直相邻的元素不相等且和不为 $5$。按行从左到右、从上到下读取时，每次遇到 $2$、$3$ 或 $4$，其前面都须有一个 $1$，每次遇到 $3$，其前面还须有一个 $2$。\n\nHardin 给出的经验递推是否对每个整数 $n\\ge 15$ 都成立？\n\n$$\n\\begin{aligned}\na(n)={}& 7168\\,a(n-1) \\\\\n &- 19070976\\,a(n-2) \\\\\n &+ 26086473728\\,a(n-3) \\\\\n &- 21081846972416\\,a(n-4) \\\\\n &+ 10809917287956480\\,a(n-5) \\\\\n &- 3649692508960587776\\,a(n-6) \\\\\n &+ 824336623994081902592\\,a(n-7) \\\\\n &- 124561639357723747287040\\,a(n-8) \\\\\n &+ 12414326720213201465638912\\,a(n-9) \\\\\n &- 792885332473813431379558400\\,a(n-10) \\\\\n &+ 31062140009178282014900486144\\,a(n-11) \\\\\n &- 704387882353381376417601683456\\,a(n-12) \\\\\n &+ 8398185226512019784915658735616\\,a(n-13) \\\\\n &- 40564819207303340847894502572032\\,a(n-14)\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A233128 七列方格条带递推",
+          "value": "递推只用前十四个计数就能求出下一项，无须在新高度上枚举所有数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A233128, FORMULA, the sole line beginning “Empirical” (%F). The array definition and index origin are in NAME (%N) and OFFSET (%O, 1,1).",
+        "path": "README.md",
+        "prior_credit": "TrureTuring proves the fourteen-term recurrence for the full height range in the fixed declaration HardinA233128SquareStrip.result.",
+        "revision": "5555e7176f3b2767511adbfa36da9310e8d9321b",
+        "sha256": "d2ec46392f2671205778a415269107a9548d2f387f24bcbe661bc3c6cdf88a3d"
+      },
+      "state": "preparing",
+      "target_digest": "2bd21b91e89b61c9acc75193f74b14f86088001c8b565b19f46c7d1da79729ea"
+    }
+  }
 }
