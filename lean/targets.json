@@ -24,6 +24,30 @@
           "value": "递推只用前十四个计数就能求出下一项，无须在新高度上枚举所有数组。"
         }
       },
+      "review": {
+        "boundary_cases": "The height-one array has horizontal bonds only. The first recurrence at height fifteen reaches height one at lag fourteen.",
+        "correspondence": {
+          "conclusion": "For each height at least fifteen, the signed equality has exactly the fourteen coefficients and lags in the empirical formula.",
+          "correspondence": "A source height h is Lean n plus fifteen, and the term at lag k uses Lean n plus fifteen minus k. The target uses integers for the signed equality.",
+          "definitions": "The finite product of row and column indices gives the cells. Fin 6 gives the permitted entries. Finset filtering restricts the assignments before the cardinality is taken.",
+          "hypotheses": "The count enforces a zero upper-left entry, the two bond exclusions and strict row-major precedence whenever an affected colour occurs.",
+          "reviewer": "site-review-1Fi8Vta9dFtwftYdZtg6jaWNHgHXn5fbRAzsSJSppVI",
+          "scope": "The formula concerns width seven and comes from Hardin’s OEIS entry. The fixed TrureTuring theorem supplies a separately credited proof.",
+          "source_statement": "OEIS A233128 gives the array rules in NAME, the first index in OFFSET, and one empirical equality in FORMULA."
+        },
+        "dependencies": "The target uses Mathlib finite enumeration. The proof adapter identifies its literal count with the count of the pinned upstream result.",
+        "domains": "Source heights are positive integers, finite array counts are natural numbers, and the signed recurrence is an equality over the integers.",
+        "evidence": {
+          "audit_sha256": "8a28f92c8e5f15841cdcf733ec1bf99be69d95ed18c0116a5ab784f26a6b54a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f49a2b21c08b0806f19b9c12f54e7ea99e55f835ac1d1ea58c6038e78d524d7"
+        },
+        "nonvacuity": "The source exhibits valid arrays at height one. A checkerboard with labels zero and one and a zero top-left corner satisfies the rules at every positive height.",
+        "preparer": "site-publication-5555e7176f3b2767511adbfa36da9310e8d9321b",
+        "reviewer": "site-review-1Fi8Vta9dFtwftYdZtg6jaWNHgHXn5fbRAzsSJSppVI",
+        "source_sha256": "d2ec46392f2671205778a415269107a9548d2f387f24bcbe661bc3c6cdf88a3d",
+        "target_digest": "2bd21b91e89b61c9acc75193f74b14f86088001c8b565b19f46c7d1da79729ea"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "5555e7176f3b2767511adbfa36da9310e8d9321b",
         "sha256": "d2ec46392f2671205778a415269107a9548d2f387f24bcbe661bc3c6cdf88a3d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bd21b91e89b61c9acc75193f74b14f86088001c8b565b19f46c7d1da79729ea"
     }
   }
